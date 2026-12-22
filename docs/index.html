@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vokabeln Spanisch</title>
+<meta name="description" content="Karteikarten Spanisch–Deutsch mit Fortschritt pro Kapitel.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffc62e" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191509" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Vokabeln">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="sperre" hidden>
+  <form class="in" id="sForm">
+    <h1>Vokabeln Spanisch</h1>
+    <label for="sPw">Passwort</label>
+    <input id="sPw" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+    <p class="meldung" id="sMeldung" role="alert"></p>
+    <button class="haupt" id="sAuf">Öffnen</button>
+    <p class="klein">Du brauchst es auf diesem Gerät nur einmal.</p>
+  </form>
+</main>
+
+<main id="start" hidden>
+  <header class="kopf">
+    <div class="in">
+      <div class="titel">
+        <h1>Vokabeln Spanisch</h1>
+        <button class="leise" id="backupAuf">Backup</button>
+      </div>
+      <div class="stand">
+        <p class="quote"><b id="gQuote">–</b><span>Quote</span></p>
+        <dl>
+          <div><dt>Richtig</dt><dd id="gR">0</dd></div>
+          <div><dt>Falsch</dt><dd id="gF">0</dd></div>
+          <div><dt>Offen</dt><dd id="gO">0</dd></div>
+        </dl>
+      </div>
+      <div class="balken gross" id="gBalken"><i class="r"></i><i class="f"></i></div>
+    </div>
+  </header>
+
+  <div class="in inhalt">
+    <div class="hinweis" id="hinweisSpeicher" hidden>
+      <p><b>Hier wird nichts gespeichert.</b> Dieser Browser erlaubt der Seite keinen Speicher, zum Beispiel wegen eines privaten Fensters. Öffne sie in einem normalen Fenster, damit dein Fortschritt bleibt.</p>
+    </div>
+    <div class="hinweis" id="hinweisIos" hidden>
+      <p><b>Auf iPhone und iPad:</b> Tippe auf Teilen, dann „Zum Home-Bildschirm“, und lerne ab jetzt immer dort. Sonst kann Safari deinen Fortschritt nach längerer Pause löschen.<span id="iosStand" hidden> Deinen bisherigen Stand nimmst du mit dem Backup-Code mit.</span></p>
+      <button class="leise" id="iosWeg">Verstanden</button>
+    </div>
+
+    <button class="haupt weiter" id="weiter" hidden></button>
+
+    <h2 id="kapTitel">Was möchtest du lernen?</h2>
+    <div class="kapitel" id="kapitel" role="group" aria-labelledby="kapTitel"></div>
+
+    <div class="wahl">
+      <fieldset><legend>Richtung</legend>
+        <div class="seg" id="richtung">
+          <label><input type="radio" name="dir" value="es"><span>Spanisch → Deutsch</span></label>
+          <label><input type="radio" name="dir" value="de"><span>Deutsch → Spanisch</span></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Karten pro Runde</legend>
+        <div class="seg" id="groesse">
+          <label><input type="radio" name="n" value="20"><span>20</span></label>
+          <label><input type="radio" name="n" value="50"><span>50</span></label>
+          <label><input type="radio" name="n" value="0"><span>Alle</span></label>
+        </div>
+      </fieldset>
+    </div>
+  </div>
+
+  <div class="leiste">
+    <div class="in">
+      <button class="haupt" id="los"></button>
+      <button class="neben" id="losFalsch"></button>
+    </div>
+  </div>
+</main>
+
+<main id="lernen" hidden>
+  <div class="oben">
+    <button class="leise" id="beenden">Beenden</button>
+    <p id="zaehler" aria-live="off"></p>
+    <p class="live"><span class="tr" id="lR">0 richtig</span> <span class="tf" id="lF">0 falsch</span></p>
+  </div>
+  <div class="balken" id="lBalken"><i class="v"></i></div>
+  <div class="buehne">
+    <div class="karte" id="karte" role="button" tabindex="0" aria-label="Karte umdrehen">
+      <span class="seite vorn"><small class="wo"></small><span class="wort"></span><small class="tipp">Tippen zum Umdrehen</small></span>
+      <span class="seite hinten"><small class="frage"></small><span class="wort"></span><small class="auch"></small></span>
+    </div>
+    <p class="sr" id="ansage" aria-live="polite"></p>
+  </div>
+  <div class="unten">
+    <button class="haupt" id="drehen">Umdrehen</button>
+    <div class="urteil" id="urteil" hidden>
+      <button class="falsch" id="bF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Falsch</button>
+      <button class="richtig" id="bR"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5 9-11"/></svg>Richtig</button>
+    </div>
+    <button class="leise" id="zurueck">Letzte Antwort zurücknehmen</button>
+  </div>
+</main>
+
+<main id="ende" hidden>
+  <div class="in">
+    <h1>Runde geschafft</h1>
+    <div class="stand">
+      <p class="quote"><b id="eQuote"></b><span>Quote dieser Runde</span></p>
+      <dl>
+        <div><dt>Richtig</dt><dd id="eR"></dd></div>
+        <div><dt>Falsch</dt><dd id="eF"></dd></div>
+      </dl>
+    </div>
+    <div class="knoepfe">
+      <button class="haupt" id="eNochmal"></button>
+      <button class="neben" id="eFalsch"></button>
+      <button class="neben" id="eStart">Zur Übersicht</button>
+    </div>
+    <section id="eListe" hidden>
+      <h2>Diese waren falsch</h2>
+      <ul></ul>
+    </section>
+  </div>
+</main>
+
+<dialog id="backup" aria-labelledby="bTitel">
+  <div class="dkopf"><h2 id="bTitel">Backup</h2><button class="leise" id="bZu">Schließen</button></div>
+  <p>Dein Fortschritt wird nach jeder Karte auf diesem Gerät gespeichert. Mit dem Code nimmst du ihn auf ein anderes Gerät mit oder holst ihn später zurück.</p>
+  <h3>Stand mitnehmen</h3>
+  <label class="sr" for="bCode">Dein Backup-Code</label>
+  <textarea id="bCode" readonly rows="3"></textarea>
+  <button class="haupt" id="bKopieren">Code kopieren</button>
+  <h3>Stand einspielen</h3>
+  <label class="sr" for="bEin">Backup-Code einfügen</label>
+  <textarea id="bEin" rows="3" placeholder="Code hier einfügen" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+  <p class="meldung" id="bMeldung" role="status"></p>
+  <button class="neben" id="bPruefen">Code prüfen</button>
+  <button class="haupt" id="bErsetzen" hidden>Jetzigen Stand ersetzen</button>
+  <h3>Von vorn anfangen</h3>
+  <button class="neben" id="bReset">Fortschritt zurücksetzen</button>
+  <button class="falsch" id="bResetJa" hidden>Ja, alles auf null setzen</button>
+  <button class="neben" id="bVorher" hidden>Vorherigen Stand zurückholen</button>
+</dialog>
+
+<script src="woerter.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
